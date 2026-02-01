@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shravani Karthan | Aspiring Software Engineer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cyan: '#22d3ee',
+                            violet: '#a78bfa',
+                            dark: '#0f172a',
+                            slate: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), 
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(34, 211, 238, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 3s ease-in-out infinite; }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(60px);
+        }
+    </style>
+</head>
+<body class="grid-bg font-sans">
+
+    <div class="blob top-0 -left-64"></div>
+    <div class="blob top-1/2 -right-64"></div>
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black font-outfit tracking-tighter text-white">
+                SHRAVANI<span class="text-cyan-400">.</span>K
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-10">
+                <a href="#about" class="text-sm font-semibold hover:text-cyan-400 transition-colors">About</a>
+                <a href="#projects" class="text-sm font-semibold hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#skills" class="text-sm font-semibold hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#contact" class="px-6 py-2.5 bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-bold rounded-full transition-all shadow-lg shadow-cyan-500/20 active:scale-95">
+                    Contact
+                </a>
+            </div>
+
+            <button id="mobile-menu-toggle" class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-slate-900/95 backdrop-blur-xl border-b border-slate-800 flex flex-col p-6 space-y-4 shadow-2xl">
+            <a href="#about" class="text-lg font-medium py-2">About</a>
+            <a href="#projects" class="text-lg font-medium py-2">Projects</a>
+            <a href="#skills" class="text-lg font-medium py-2">Skills</a>
+            <a href="#contact" class="text-lg font-bold text-cyan-400 py-2">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="hero" class="min-h-screen flex items-center pt-28 pb-12">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                <!-- Image Box: Now visible on all screens and moves to top on mobile -->
+                <div class="relative order-1 md:order-2">
+                    <div class="floating relative z-10 p-4 max-w-[280px] sm:max-w-sm mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500 to-violet-500 rounded-[3rem] rotate-6 opacity-20 blur-2xl"></div>
+                        <div class="rounded-[3rem] w-full border-2 border-slate-700 shadow-2xl aspect-square overflow-hidden bg-slate-800 flex items-center justify-center">
+                            <img src="https://i.postimg.cc/CLySq9Gg/PP-Photo-of-Sravani-jpg.jpg" alt="Shravani Karthan" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/1e293b/ffffff?text=SK';">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-left order-2 md:order-1">
+                    <div class="inline-flex items-center space-x-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-1.5 mb-6">
+                        <span class="flex h-2 w-2 rounded-full bg-cyan-500"></span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Open to Entry-Level Roles</span>
+                    </div>
+                    <h1 class="text-5xl sm:text-6xl md:text-8xl font-black font-outfit text-white mb-6 leading-none">
+                        Shravani <br/>
+                        <span class="gradient-text">Karthan</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-400 font-medium mb-10 max-w-xl leading-relaxed">
+                        Aspiring <span class="text-white">Software Engineer</span> with a strong foundation in application development and testing, dedicated to building clean, efficient digital solutions.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="px-8 py-4 bg-white text-slate-900 font-bold rounded-2xl hover:bg-cyan-400 transition-all flex items-center space-x-2 group">
+                            <span>View My Work</span>
+                            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <div class="flex items-center space-x-4">
+                            <a href="https://github.com/shravanikarthan" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-xl bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-all">
+                                <i class="fab fa-github text-xl"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/shravanikarthan" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-xl bg-slate-800 text-slate-400 hover:text-cyan-400 hover:bg-slate-700 transition-all">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 section-reveal">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center space-x-4 mb-12">
+                        <div class="h-px flex-grow bg-slate-800"></div>
+                        <h2 class="text-2xl sm:text-3xl font-black font-outfit uppercase tracking-tighter">Career Objective</h2>
+                        <div class="h-px flex-grow bg-slate-800"></div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-12 items-start">
+                        <div class="md:col-span-2 space-y-6">
+                            <p class="text-lg text-slate-300 leading-relaxed italic">
+                                "Aspiring software engineer with basic knowledge of application development and testing, seeking an entry-level role to contribute to software design, coding, documentation, and implementation while continuously improving technical and analytical skills."
+                            </p>
+                            <div class="pt-6">
+                                <h4 class="font-bold text-white mb-4">Core Strengths</h4>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="flex items-center space-x-3 text-slate-400">
+                                        <i class="fas fa-check-circle text-cyan-500"></i>
+                                        <span class="text-sm sm:text-base">Problem Solving</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3 text-slate-400">
+                                        <i class="fas fa-check-circle text-cyan-500"></i>
+                                        <span class="text-sm sm:text-base">Teamwork</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3 text-slate-400">
+                                        <i class="fas fa-check-circle text-cyan-500"></i>
+                                        <span class="text-sm sm:text-base">Time Management</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3 text-slate-400">
+                                        <i class="fas fa-check-circle text-cyan-500"></i>
+                                        <span class="text-sm sm:text-base">Continuous Learning</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="p-6 bg-slate-800/50 border border-slate-700 rounded-2xl">
+                                <h4 class="text-sm font-bold text-slate-500 uppercase mb-4 tracking-widest">Connect</h4>
+                                <div class="space-y-4">
+                                    <a href="mailto:Shravanikarthan03@gmail.com" class="flex items-center space-x-3 group overflow-hidden">
+                                        <i class="fas fa-envelope text-cyan-400 flex-shrink-0"></i>
+                                        <span class="text-sm truncate">Shravanikarthan03@gmail.com</span>
+                                    </a>
+                                    <a href="tel:8639112482" class="flex items-center space-x-3 group">
+                                        <i class="fas fa-phone text-violet-400 flex-shrink-0"></i>
+                                        <span class="text-sm">8639112482</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 section-reveal">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-black font-outfit text-white mb-4">Technical Projects</h2>
+                    <p class="text-slate-400">Practical applications of engineering principles.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <!-- Project 1 -->
+                    <div class="group glass-card rounded-[2rem] overflow-hidden flex flex-col h-full">
+                        <div class="relative h-48 sm:h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1200" alt="Student Management" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                            <div class="absolute bottom-6 left-6">
+                                <span class="bg-cyan-500 text-slate-900 text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full">Web Development</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-bold text-white mb-4 font-outfit">Student Management System</h3>
+                            <p class="text-slate-400 mb-8 leading-relaxed">A responsive web interface integrated with Java for managing student registrations and records.</p>
+                            <button onclick="openModal('student-modal')" class="mt-auto py-4 bg-slate-800 hover:bg-white hover:text-slate-900 text-white font-bold rounded-2xl transition-all flex items-center justify-center space-x-2">
+                                <span>Details</span>
+                                <i class="fas fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="group glass-card rounded-[2rem] overflow-hidden flex flex-col h-full">
+                        <div class="relative h-48 sm:h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=1200" alt="Agriculture ML" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                            <div class="absolute bottom-6 left-6">
+                                <span class="bg-violet-500 text-white text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full">Machine Learning</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <h3 class="text-2xl font-bold text-white mb-4 font-outfit">Agriculture Recommendation</h3>
+                            <p class="text-slate-400 mb-8 leading-relaxed">AI-driven system recommending suitable crops and fertilizers based on environmental data.</p>
+                            <button onclick="openModal('agri-modal')" class="mt-auto py-4 bg-slate-800 hover:bg-white hover:text-slate-900 text-white font-bold rounded-2xl transition-all flex items-center justify-center space-x-2">
+                                <span>Details</span>
+                                <i class="fas fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 section-reveal bg-slate-900/30">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-3xl font-black font-outfit text-white mb-12 text-center md:text-left">Technical Arsenal</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="p-6 bg-slate-800/40 rounded-2xl border border-slate-700 flex flex-col items-center text-center hover:border-cyan-500/50 transition-colors">
+                            <i class="fab fa-html5 text-3xl text-orange-500 mb-4"></i>
+                            <span class="font-bold text-white text-sm">HTML / CSS</span>
+                        </div>
+                        <div class="p-6 bg-slate-800/40 rounded-2xl border border-slate-700 flex flex-col items-center text-center hover:border-cyan-500/50 transition-colors">
+                            <i class="fab fa-js text-3xl text-yellow-400 mb-4"></i>
+                            <span class="font-bold text-white text-sm">JavaScript</span>
+                        </div>
+                        <div class="p-6 bg-slate-800/40 rounded-2xl border border-slate-700 flex flex-col items-center text-center hover:border-cyan-500/50 transition-colors">
+                            <i class="fab fa-java text-3xl text-red-500 mb-4"></i>
+                            <span class="font-bold text-white text-sm">Java</span>
+                        </div>
+                        <div class="p-6 bg-slate-800/40 rounded-2xl border border-slate-700 flex flex-col items-center text-center hover:border-cyan-500/50 transition-colors">
+                            <i class="fab fa-python text-3xl text-blue-400 mb-4"></i>
+                            <span class="font-bold text-white text-sm">Python</span>
+                        </div>
+                        <div class="p-6 bg-slate-800/40 rounded-2xl border border-slate-700 flex flex-col items-center text-center hover:border-cyan-500/50 transition-colors">
+                            <i class="fas fa-database text-3xl text-cyan-400 mb-4"></i>
+                            <span class="font-bold text-white text-sm">SQL / DBMS</span>
+                        </div>
+                        <div class="p-6 bg-slate-800/40 rounded-2xl border border-slate-700 flex flex-col items-center text-center hover:border-cyan-500/50 transition-colors">
+                            <i class="fab fa-github text-3xl text-slate-300 mb-4"></i>
+                            <span class="font-bold text-white text-sm">GitHub</span>
+                        </div>
+                        <div class="p-6 bg-slate-800/40 rounded-2xl border border-slate-700 flex flex-col items-center text-center hover:border-cyan-500/50 transition-colors">
+                            <i class="fas fa-file-powerpoint text-3xl text-orange-400 mb-4"></i>
+                            <span class="font-bold text-white text-sm">MS Office</span>
+                        </div>
+                        <div class="p-6 bg-slate-800/40 rounded-2xl border border-slate-700 flex flex-col items-center text-center hover:border-cyan-500/50 transition-colors">
+                            <i class="fas fa-laptop-code text-3xl text-violet-400 mb-4"></i>
+                            <span class="font-bold text-white text-sm">VS Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 section-reveal">
+            <div class="container mx-auto px-6">
+                <div class="max-w-5xl mx-auto glass-card rounded-[3rem] p-1">
+                    <div class="bg-slate-900/40 rounded-[2.9rem] p-8 sm:p-12 md:p-20 relative">
+                        <div class="grid md:grid-cols-2 gap-12 sm:gap-20">
+                            <div>
+                                <h2 class="text-4xl sm:text-5xl font-black font-outfit text-white mb-8">Let's Connect.</h2>
+                                <div class="space-y-6">
+                                    <a href="mailto:Shravanikarthan03@gmail.com" class="flex items-center space-x-4 group overflow-hidden">
+                                        <div class="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-900 transition-all flex-shrink-0">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-xs font-bold text-slate-500 uppercase">Email</p>
+                                            <p class="text-white font-bold truncate">Shravanikarthan03@gmail.com</p>
+                                        </div>
+                                    </a>
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center text-violet-400 flex-shrink-0">
+                                            <i class="fas fa-phone"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold text-slate-500 uppercase">Phone</p>
+                                            <p class="text-white font-bold">8639112482</p>
+                                        </div>
+                                    </div>
+                                    <a href="https://linkedin.com/in/shravanikarthan" target="_blank" class="flex items-center space-x-4">
+                                        <div class="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center text-blue-400 flex-shrink-0">
+                                            <i class="fab fa-linkedin-in"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold text-slate-500 uppercase">LinkedIn</p>
+                                            <p class="text-white font-bold">shravanikarthan</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <form id="contact-form" class="space-y-4 sm:space-y-6">
+                                <input type="text" placeholder="Your Name" required class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-all">
+                                <input type="email" placeholder="Email Address" required class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-all">
+                                <textarea placeholder="Your Message" required rows="4" class="w-full bg-slate-800/50 border border-slate-700 rounded-2xl px-6 py-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-all resize-none"></textarea>
+                                <button type="submit" class="w-full py-5 bg-cyan-500 hover:bg-cyan-600 text-slate-900 font-black rounded-2xl shadow-xl transition-all active:scale-95">
+                                    SEND MESSAGE
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 border-t border-slate-800 text-center">
+        <p class="text-2xl font-black font-outfit text-white mb-6">SHRAVANI<span class="text-cyan-400">.</span>K</p>
+        <p class="text-slate-600 text-[10px] font-bold tracking-widest uppercase italic">
+            &copy; 2025 Shravani Karthan. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- Modals (Unchanged Logic) -->
+    <div id="modal-container" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div id="modal-overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm opacity-0 transition-opacity"></div>
+        <div id="student-modal" class="modal-content relative bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-3xl overflow-hidden hidden scale-95 opacity-0">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-500 hover:text-white z-10"><i class="fas fa-times text-2xl"></i></button>
+            <div class="p-8 sm:p-10">
+                <h3 class="text-3xl font-black font-outfit text-white mb-6">Student Management System</h3>
+                <p class="text-slate-300 leading-relaxed">Full-stack project focused on streamlining educational administration tasks using Java and responsive HTML/CSS dashboards.</p>
+            </div>
+        </div>
+        <div id="agri-modal" class="modal-content relative bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-3xl overflow-hidden hidden scale-95 opacity-0">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-500 hover:text-white z-10"><i class="fas fa-times text-2xl"></i></button>
+            <div class="p-8 sm:p-10">
+                <h3 class="text-3xl font-black font-outfit text-white mb-6">Agriculture Recommendation</h3>
+                <p class="text-slate-300 leading-relaxed">Machine Learning project helping farmers optimize yields using Soil NPK values and climate data processed via Python.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-slate-950/80', 'backdrop-blur-xl', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('bg-slate-950/80', 'backdrop-blur-xl', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        const menuBtn = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
+
+        const modalContainer = document.getElementById('modal-container');
+        const modalOverlay = document.getElementById('modal-overlay');
+        let activeModalId = null;
+
+        function openModal(id) {
+            activeModalId = id;
+            const modal = document.getElementById(id);
+            modalContainer.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalOverlay.classList.remove('opacity-0');
+                modal.classList.remove('scale-95', 'opacity-0');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            if (!activeModalId) return;
+            const modal = document.getElementById(activeModalId);
+            modalOverlay.classList.add('opacity-0');
+            modal.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modalContainer.classList.add('hidden');
+                modal.classList.add('hidden');
+                activeModalId = null;
+            }, 300);
+            document.body.style.overflow = 'auto';
+        }
+        modalOverlay.addEventListener('click', closeModal);
+    </script>
+</body>
+</html>
